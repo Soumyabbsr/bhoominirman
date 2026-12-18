@@ -103,4 +103,4 @@ export const pageHeroImages = {
  * Leave empty to use the auto-sliding photos above.
  */
 export const heroVideo: string =
-  "https://cdn1.simplotel.com/generic_uploads/production/ZXrMmAod/crescent_waterpark_website_video_2.mp4";
+  "/videos/bhoominirmanvideo.mp4";
