@@ -4,6 +4,7 @@ import "./globals.css";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { FloatingWhatsApp, MobileActionBar, RevealObserver } from "@/components/Interactive";
+import { EnquiryPopup } from "@/components/EnquiryPopup";
 import { site } from "@/lib/site";
 
 const inter = Inter({
@@ -83,6 +84,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         <MobileActionBar />
         <FloatingWhatsApp />
         <RevealObserver />
+        <EnquiryPopup />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(orgJsonLd) }} />
       </body>
     </html>

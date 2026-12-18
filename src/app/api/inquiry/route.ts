@@ -11,6 +11,7 @@ type InquiryPayload = {
   type?: unknown;
   budget?: unknown;
   requirements?: unknown;
+  source?: unknown;
 };
 
 function clean(value: unknown, max = 500): string {
@@ -27,6 +28,8 @@ export async function POST(request: Request) {
     return NextResponse.json({ ok: false, error: "Invalid request format." }, { status: 400 });
   }
 
+  // "quick" = the pop-up enquiry: only name, phone and an optional requirement.
+  const quick = body.source === "quick";
   const name = clean(body.name, 120);
   const company = clean(body.company, 140);
   const email = clean(body.email, 160);
@@ -39,9 +42,11 @@ export async function POST(request: Request) {
 
   const fieldErrors: Record<string, string> = {};
   if (name.length < 2) fieldErrors.name = "Please enter your full name.";
-  if (!EMAIL_RE.test(email)) fieldErrors.email = "Please enter a valid email address.";
   if (digits.length < 10 || digits.length > 15) fieldErrors.phone = "Please enter a valid phone number (at least 10 digits).";
-  if (!projectTypes.some((p) => p.value === type)) fieldErrors.type = "Please select a project type.";
+  if (!quick) {
+    if (!EMAIL_RE.test(email)) fieldErrors.email = "Please enter a valid email address.";
+    if (!projectTypes.some((p) => p.value === type)) fieldErrors.type = "Please select a project type.";
+  }
 
   if (Object.keys(fieldErrors).length > 0) {
     return NextResponse.json(
@@ -54,20 +59,20 @@ export async function POST(request: Request) {
   const budgetLabel = projectBudgets.find((b) => b.value === budget)?.label ?? "";
 
   const lines = [
-    "Project Consultation Inquiry — Bhoomi Nirman",
+    quick ? "Quick Enquiry — Bhoomi Nirman" : "Project Consultation Inquiry — Bhoomi Nirman",
     `Name: ${name}`,
     company && `Company: ${company}`,
-    `Email: ${email}`,
+    email && `Email: ${email}`,
     `Phone: ${rawPhone}`,
     location && `Project Location: ${location}`,
-    `Project Type: ${typeLabel}`,
+    typeLabel && `Project Type: ${typeLabel}`,
     budgetLabel && `Estimated Budget: ${budgetLabel}`,
     requirements && `Requirements: ${requirements}`,
   ].filter(Boolean);
 
   const summaryText = lines.join("\n");
   const whatsappUrl = `https://wa.me/91${site.phone}?text=${encodeURIComponent(summaryText)}`;
-  const mailtoUrl = `mailto:${site.email}?subject=${encodeURIComponent(`Project Inquiry: ${typeLabel} — ${name}`)}&body=${encodeURIComponent(summaryText)}`;
+  const mailtoUrl = `mailto:${site.email}?subject=${encodeURIComponent(`${quick ? "Quick Enquiry" : `Project Inquiry: ${typeLabel}`} — ${name}`)}&body=${encodeURIComponent(summaryText)}`;
 
   const referenceId = `BN-${Date.now().toString(36).toUpperCase()}`;
 
