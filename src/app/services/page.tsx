@@ -11,8 +11,11 @@ import { pageHeroImages, otherServiceImages, serviceImages } from "@/lib/images"
 export const metadata: Metadata = {
   title: "Our Services",
   description:
-    "Water park, swimming pool, resort & hotel, residential, commercial, interior and industrial construction services across India.",
+    "Water park, swimming pool, resort & hotel, residential, commercial, kids playground, rope adventure, interior and industrial construction services across India.",
 };
+
+const WORDS = ["Zero", "One", "Two", "Three", "Four", "Five", "Six", "Seven", "Eight", "Nine", "Ten"];
+const countWord = (n: number) => WORDS[n] ?? String(n);
 
 export default function ServicesPage() {
   const [featured, ...rest] = services;
@@ -25,7 +28,7 @@ export default function ServicesPage() {
         image={pageHeroImages.services}
         eyebrow="Our Services"
         title="Complete construction & development solutions"
-        text="From concept and architectural planning to construction and final execution: residential, commercial, industrial, resort, hotel, swimming pool and water park projects."
+        text="From concept and architectural planning to construction and final execution: residential, commercial, industrial, resort, hotel, swimming pool, water park, kids playground and rope adventure projects."
         crumbs={[{ label: "Services" }]}
       />
 
@@ -36,7 +39,7 @@ export default function ServicesPage() {
             eyebrow="Our Divisions"
             title={
               <>
-                Five Divisions. <span className="text-water-deep">One Engineering Team.</span>
+                {countWord(services.length)} Divisions. <span className="text-water-deep">One Engineering Team.</span>
               </>
             }
             text="Planning, design and construction under one roof, for every division."
@@ -96,7 +99,7 @@ export default function ServicesPage() {
           </Link>
 
           {/* Other divisions */}
-          <div className="mt-4 grid gap-4 sm:mt-5 sm:grid-cols-2 sm:gap-5 lg:grid-cols-4">
+          <div className="mt-4 grid gap-4 sm:mt-5 sm:grid-cols-2 sm:gap-5 lg:grid-cols-3">
             {rest.map((s, i) => {
               const Icon = s.icon;
               const photo = serviceImages[s.slug].cover;
@@ -112,7 +115,7 @@ export default function ServicesPage() {
                     src={photo.src}
                     alt={photo.alt}
                     fill
-                    sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw"
+                    sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
                     className="-z-20 object-cover transition-transform duration-[1200ms] ease-out group-hover:scale-[1.07]"
                   />
                   <div aria-hidden className="absolute inset-0 -z-10 bg-linear-to-t from-navy-950 via-navy-950/45 to-navy-950/5" />

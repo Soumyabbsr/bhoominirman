@@ -44,7 +44,8 @@ export const img = {
   interiorModern: { src: u("photo-1774199496664-a9690967be5a"), alt: "Modern living room with large windows" },
   industrial: { src: u("photo-1578776349090-de61da00ff1a"), alt: "Industrial building" },
   factory: { src: u("photo-1717386255773-1e3037c81788"), alt: "Industrial machinery inside a factory" },
-  wavePool: { src: u("photo-1781060284700-f4fc51a76b50"), alt: "Wave pool at a resort water park" },
+  wavePool: { src: "/images/wave-pool.jpg", alt: "Crowded wave pool with rolling waves at a water park" },
+  filtrationPlant: { src: "/images/filtration-plant.jpg", alt: "Pool filtration plant with sand filter, pump, heater and valve manifold beside a swimming pool" },
   lazyRiver: { src: u("photo-1775807319100-caeac311698f"), alt: "Lazy river at a tropical resort" },
   splashPad: { src: u("photo-1787825672720-75dcc003caa2"), alt: "Children's water playground with slides" },
   luxVilla: { src: u("photo-1613977257363-707ba9348227"), alt: "Modern white villa with swimming pool" },
@@ -55,15 +56,31 @@ export const img = {
   showroom: { src: u("photo-1692406069831-0bb7ea297645"), alt: "Car showroom interior" },
   restaurant: { src: u("photo-1517248135467-4c7edcad34c4"), alt: "Restaurant interior" },
   commercialGreen: { src: u("photo-1780417819796-c28f3951a39c"), alt: "Modern commercial building with trees" },
+  // Kids activity photos supplied by Bhoomi Nirman
+  tyrePlayground: { src: "/images/kids/tyre-playground.jpg", alt: "Kids playground frame with colourful tyre climbing ramps" },
+  tyreClimbingNet: { src: "/images/kids/tyre-climbing-net.jpg", alt: "Children climbing a colourful tyre climbing wall" },
+  tyreSwingingBridge: { src: "/images/kids/tyre-swinging-bridge.jpg", alt: "Rope adventure course with a tyre swinging bridge" },
+  playgroundSwingLadder: { src: "/images/kids/playground-swing-ladder.jpg", alt: "Playground with swing ladder, monkey bars and swing" },
+  kidsRopeBridge: { src: "/images/kids/kids-rope-bridge.jpg", alt: "Young children crossing a rope bridge in an adventure park" },
 } satisfies Record<string, Img>;
 
 /** Card / hero photo + 3-photo gallery per service page. */
 export const serviceImages: Record<string, { cover: Img; gallery: [Img, Img, Img] }> = {
   "water-park-construction": { cover: img.waterPark, gallery: [img.wavePool, img.lazyRiver, img.splashPad] },
-  "swimming-pool-construction": { cover: img.infinityBay, gallery: [img.infinityPool, img.gardenPool, img.rooftopPool] },
+  "swimming-pool-construction": { cover: img.infinityBay, gallery: [img.infinityPool, img.gardenPool, img.filtrationPlant] },
   "resort-hotel-construction": { cover: img.resortPool, gallery: [img.hotelMountain, img.hotelLobby, img.banquet] },
   "residential-construction": { cover: img.luxVilla, gallery: [img.luxHousePool, img.bungalow, img.apartments] },
   "commercial-construction": { cover: img.commercialGreen, gallery: [img.mall, img.showroom, img.restaurant] },
+  "kids-playground-equipment": { cover: img.playgroundSwingLadder, gallery: [img.tyrePlayground, img.kidsRopeBridge, img.tyreClimbingNet] },
+  "kids-rope-adventure": { cover: img.tyreSwingingBridge, gallery: [img.tyreClimbingNet, img.tyrePlayground, img.kidsRopeBridge] },
+};
+
+const kidsGallery = [img.tyreClimbingNet, img.tyreSwingingBridge, img.kidsRopeBridge, img.tyrePlayground, img.playgroundSwingLadder];
+
+/** Optional full photo gallery shown on a service page. */
+export const serviceShowcase: Record<string, Img[]> = {
+  "kids-playground-equipment": kidsGallery,
+  "kids-rope-adventure": kidsGallery,
 };
 
 export const otherServiceImages: Record<string, Img> = {
@@ -80,12 +97,66 @@ export const heroSlides = [
   { tag: "Commercial", title: "Commercial & Corporate Spaces", text: "Malls, offices, showrooms & business complexes.", href: "/services/commercial-construction", image: img.officeGlass },
 ];
 
-export const projectImages: Record<string, [Img, Img]> = {
-  "Water Parks": [img.waterParkWide, img.waterParkPalms],
-  "Swimming Pools": [img.infinitySunset, img.patioPool],
-  "Resorts & Hotels": [img.hotelCourtyard, img.resortLoungers],
-  Residential: [img.luxHousePool, img.bungalow],
-  Commercial: [img.mall, img.commercialGreen],
+export type ProjectPhoto = { image: Img; title: string; scope: string; own?: boolean };
+
+/*
+  Portfolio photos for /projects. Entries marked `own: true` are Bhoomi Nirman's photos;
+  the rest are Unsplash stand-ins to be swapped for real project photos before launch.
+*/
+export const projectImages: Record<string, ProjectPhoto[]> = {
+  "Water Parks": [
+    { image: img.waterParkWide, title: "Multi-Attraction Water Park", scope: "Slides, pools & master planning" },
+    { image: img.wavePool, title: "Wave Pool", scope: "RCC wave basin & wave system", own: true },
+    { image: img.waterParkPalms, title: "Slide Tower", scope: "Slide installation & foundations" },
+    { image: img.waterSlides, title: "Water Slide Complex", scope: "Multi-lane slides & splash pool" },
+    { image: img.lazyRiver, title: "Lazy River", scope: "Circulation & landscaping" },
+    { image: img.slideRide, title: "Body Slide", scope: "Slide fabrication & landing pool" },
+    { image: img.splashPad, title: "Kids Splash Zone", scope: "Water play structure" },
+    { image: img.kidsPlay, title: "Family Water Play Area", scope: "Splash pad & safety surfacing" },
+    { image: img.waterPark, title: "Family Water Park", scope: "Turnkey design & construction" },
+  ],
+  "Swimming Pools": [
+    { image: img.infinitySunset, title: "Infinity Edge Pool", scope: "Overflow edge & lighting" },
+    { image: img.infinityPool, title: "Resort Infinity Pool", scope: "Infinity pool & stone deck" },
+    { image: img.filtrationPlant, title: "Filtration Plant", scope: "Sand filter, pump & valve manifold", own: true },
+    { image: img.patioPool, title: "Patio Pool", scope: "RCC pool with stone patio" },
+    { image: img.gardenPool, title: "Garden Pool", scope: "Landscaped residential pool" },
+    { image: img.rooftopPool, title: "Rooftop Pool", scope: "Waterproofed rooftop pool" },
+    { image: img.infinityBay, title: "Sea-View Infinity Pool", scope: "Infinity edge & overflow tank" },
+  ],
+  "Kids Play & Adventure": [
+    { image: img.tyrePlayground, title: "Tyre Playground", scope: "Tyre climbing ramps & play frame", own: true },
+    { image: img.tyreClimbingNet, title: "Tyre Climbing Wall", scope: "Climbing net & tyre wall", own: true },
+    { image: img.tyreSwingingBridge, title: "Tyre Swinging Bridge", scope: "Rope adventure course", own: true },
+    { image: img.playgroundSwingLadder, title: "Swing Ladder & Monkey Bars", scope: "Playground equipment", own: true },
+    { image: img.kidsRopeBridge, title: "Kids Rope Bridge", scope: "Rope adventure activity", own: true },
+  ],
+  "Resorts & Hotels": [
+    { image: img.hotelCourtyard, title: "Hotel Courtyard Pool", scope: "Pool & courtyard landscaping" },
+    { image: img.resortLoungers, title: "Resort Pool Deck", scope: "Pool deck & loungers" },
+    { image: img.resortPool, title: "Resort Pool", scope: "Swimming pool & landscaping" },
+    { image: img.hotelMountain, title: "Hill Resort Pool", scope: "Pool with mountain view" },
+    { image: img.hotelLobby, title: "Hotel Lobby", scope: "Interiors & finishing" },
+    { image: img.banquet, title: "Banquet Hall", scope: "Hall construction & interiors" },
+  ],
+  Residential: [
+    { image: img.luxHousePool, title: "Luxury Home with Pool", scope: "Home & private pool" },
+    { image: img.bungalow, title: "Bungalow", scope: "Bungalow & pool construction" },
+    { image: img.luxVilla, title: "Modern Villa", scope: "Villa with swimming pool" },
+    { image: img.villaPool, title: "Villa Pool", scope: "Private pool & deck" },
+    { image: img.villa, title: "White Villa", scope: "Turnkey residential construction" },
+    { image: img.villaDusk, title: "Contemporary Home", scope: "Design & construction" },
+    { image: img.house, title: "Family Residence", scope: "Two-storey home" },
+    { image: img.apartments, title: "Apartment Building", scope: "Residential block" },
+  ],
+  Commercial: [
+    { image: img.mall, title: "Shopping Mall", scope: "Commercial interiors" },
+    { image: img.commercialGreen, title: "Commercial Building", scope: "Civil & structural work" },
+    { image: img.officeModern, title: "Office Building", scope: "Commercial construction" },
+    { image: img.officeGlass, title: "Glass Office Tower", scope: "Facade & structure" },
+    { image: img.showroom, title: "Showroom", scope: "Showroom fit-out" },
+    { image: img.restaurant, title: "Restaurant", scope: "Interior fit-out" },
+  ],
 };
 
 export const pageHeroImages = {

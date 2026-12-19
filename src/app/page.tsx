@@ -82,10 +82,10 @@ export default function Home() {
       <HeroSlider />
 
       {/* ───────── CREDIBILITY BAND (compact, wave-edged into hero) ───────── */}
-      <section aria-label="Company credentials" className="relative bg-navy-950 pb-8 text-white sm:pb-12 lg:pb-14">
+      <section aria-label="Company credentials" className="relative bg-navy-950 pb-5 text-white sm:pb-7 lg:pb-8">
         <WaveEdge fill={NAVY_950} position="top" />
 
-        <Container className="relative pb-3 sm:pb-4">
+        <Container className="relative pt-1 pb-2.5 sm:pb-3 lg:pt-2">
           <dl className="grid grid-cols-2 lg:grid-cols-4">
             {credibilityMetrics.map(({ icon: Icon, value, label }) => (
               <div
@@ -99,7 +99,7 @@ export default function Home() {
                   <dd className="font-display text-lg font-extrabold leading-none tracking-tight text-white sm:text-xl lg:text-[1.4rem]">
                     {value}
                   </dd>
-                  <dt className="mt-1 truncate text-[9.5px] font-bold uppercase leading-tight tracking-[0.1em] text-white/55 sm:text-[10.5px]">
+                  <dt className="mt-1 text-[9.5px] lg:truncate font-bold uppercase leading-tight tracking-[0.1em] text-white/55 sm:text-[10.5px]">
                     {label}
                   </dt>
                 </div>
@@ -131,7 +131,7 @@ export default function Home() {
 
       {/* ───────── CORE CAPABILITIES (sunlit pool, photo bento) ───────── */}
       <section id="services" className="bg-poolside relative scroll-mt-20 py-16 sm:py-24">
-        <WaveEdge fill={POOLSIDE} position="top" />
+        <WaveEdge fill={POOLSIDE} position="top" className="h-6! sm:h-8! lg:h-10!" />
         <Container>
           <div className="flex flex-col items-start justify-between gap-6 md:flex-row md:items-end">
             <SectionHeading
@@ -139,10 +139,10 @@ export default function Home() {
               eyebrow="Core Capabilities"
               title={
                 <>
-                  Waterpark &amp; Aquatic <span className="text-water-deep">Engineering</span>
+                  Swimming Pool <span className="text-water-deep">Design &amp; Construction</span>
                 </>
               }
-              text="Specialized planning, hydraulic engineering, civil works, and turnkey execution."
+              text="Expert swimming pool design, structural and hydraulic engineering, advanced filtration systems, and turnkey construction solutions for residential, commercial, and hospitality projects."
             />
             <ButtonLink href="/services" variant="ghostDark" arrow className="shrink-0">
               View All Services
@@ -213,7 +213,7 @@ export default function Home() {
               eyebrow="About Bhoomi Nirman"
               title={
                 <>
-                  Turnkey Engineering <span className="text-water-deep">Under One Roof</span>
+                  One Partner. <span className="text-water-deep">Complete Pool Solutions.</span>
                 </>
               }
               text={`${site.legalName} designs, engineers, and builds waterparks, pools, resorts, and commercial projects across India.`}

@@ -1,10 +1,11 @@
 "use client";
 
-import { useEffect, useId, useRef, useState, type FormEvent } from "react";
+import { useId, useState, useSyncExternalStore, type FormEvent } from "react";
 import { AlertCircle, ArrowRight, CircleCheck, Loader2, Mail, RotateCcw, ShieldCheck } from "lucide-react";
 import { cn } from "./ui";
 import { projectBudgets, projectTypes } from "@/lib/content";
 import { WhatsAppIcon } from "./Interactive";
+import { Select } from "./Select";
 
 type FieldKey = "name" | "email" | "phone" | "type";
 type Errors = Partial<Record<FieldKey, string>>;
@@ -24,6 +25,12 @@ type SubmittedState = {
   };
 };
 
+const noopSubscribe = () => () => {};
+function readServiceParam() {
+  const q = new URLSearchParams(window.location.search).get("service") ?? "";
+  return projectTypes.some((p) => p.value === q) ? q : "";
+}
+
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
 export function ContactForm({
@@ -40,15 +47,10 @@ export function ContactForm({
   const [submitError, setSubmitError] = useState<string | null>(null);
   const [submitting, setSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState<SubmittedState | null>(null);
-  const selectRef = useRef<HTMLSelectElement>(null);
-
-  useEffect(() => {
-    if (defaultType || !selectRef.current) return;
-    const q = new URLSearchParams(window.location.search).get("service");
-    if (q && projectTypes.some((p) => p.value === q)) {
-      selectRef.current.value = q;
-    }
-  }, [defaultType]);
+  const [pickedType, setTypeValue] = useState("");
+  const [budgetValue, setBudgetValue] = useState("");
+  const queryType = useSyncExternalStore(noopSubscribe, readServiceParam, () => "");
+  const typeValue = pickedType || defaultType || queryType;
 
   async function onSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -78,7 +80,9 @@ export function ContactForm({
     setErrors(next);
     if (Object.keys(next).length > 0) {
       const firstKey = Object.keys(next)[0];
-      formEl.querySelector<HTMLElement>(`[name="${firstKey}"]`)?.focus();
+      const field = formEl.querySelector<HTMLInputElement>(`[name="${firstKey}"]`);
+      // Custom selects keep their value in a hidden input; focus the trigger button before it.
+      ((field?.type === "hidden" ? field.previousElementSibling : field) as HTMLElement | null)?.focus();
       return;
     }
 
@@ -313,27 +317,20 @@ export function ContactForm({
           <label htmlFor={`${id}-type`} className={label}>
             Project Type <span aria-hidden className="text-sun-600">*</span>
           </label>
-          <select
+          <Select
             id={`${id}-type`}
             name="type"
-            ref={selectRef}
-            defaultValue={defaultType}
-            className={cn(
-              input(errors.type),
-              "cursor-pointer appearance-none bg-[url('data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22%23092D43%22 stroke-width=%222%22><path d=%22m6 9 6 6 6-6%22/></svg>')] bg-[length:18px] bg-[right_12px_center] bg-no-repeat pr-10",
-            )}
-            aria-invalid={!!errors.type}
-            aria-describedby={errors.type ? `${id}-type-err` : undefined}
-          >
-            <option value="" disabled>
-              Select project type
-            </option>
-            {projectTypes.map((p) => (
-              <option key={p.value} value={p.value}>
-                {p.label}
-              </option>
-            ))}
-          </select>
+            options={projectTypes}
+            placeholder="Select project type"
+            value={typeValue}
+            onChange={(v) => {
+              setTypeValue(v);
+              if (errors.type) setErrors((e) => ({ ...e, type: undefined }));
+            }}
+            invalid={!!errors.type}
+            describedBy={errors.type ? `${id}-type-err` : undefined}
+            className={input(errors.type)}
+          />
           {errors.type && (
             <p id={`${id}-type-err`} className={errText}>
               {errors.type}
@@ -349,22 +346,15 @@ export function ContactForm({
               Estimated Project Budget{" "}
               <span className={cn("font-normal", dark ? "text-white/60" : "text-muted")}>(optional)</span>
             </label>
-            <select
+            <Select
               id={`${id}-budget`}
               name="budget"
-              defaultValue=""
-              className={cn(
-                input(),
-                "cursor-pointer appearance-none bg-[url('data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22%23092D43%22 stroke-width=%222%22><path d=%22m6 9 6 6 6-6%22/></svg>')] bg-[length:18px] bg-[right_12px_center] bg-no-repeat pr-10",
-              )}
-            >
-              <option value="">Select estimated budget range (optional)</option>
-              {projectBudgets.map((b) => (
-                <option key={b.value} value={b.value}>
-                  {b.label}
-                </option>
-              ))}
-            </select>
+              options={projectBudgets}
+              placeholder="Select estimated budget range (optional)"
+              value={budgetValue}
+              onChange={setBudgetValue}
+              className={input()}
+            />
           </div>
 
           <div>

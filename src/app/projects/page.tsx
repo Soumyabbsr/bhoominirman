@@ -10,12 +10,9 @@ export const metadata: Metadata = {
   description: "Water parks, swimming pools, resorts, hotels, residential and commercial projects by Bhoomi Nirman across India.",
 };
 
-/*
-  The client brief has no project list yet. Each card below is a slot:
-  replace the stand-in photos (lib/images.ts) and "Project name" with real projects.
-*/
+/* Photos and captions live in lib/images.ts (projectImages). Swap stand-ins for real project photos. */
 const slots = projectCategories.flatMap((c) =>
-  projectImages[c].map((image, n) => ({ id: `${c}-${n}`, category: c as string, image })),
+  projectImages[c].map((p, n) => ({ id: `${c}-${n}`, category: c as string, ...p })),
 );
 
 export default function ProjectsPage() {

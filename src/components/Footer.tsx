@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowRight, Mail, MapPin, Phone } from "lucide-react";
+import { ArrowRight, ArrowUp, Droplets, Mail, MapPin, Phone } from "lucide-react";
 import { Logo } from "./Logo";
 import { Container } from "./ui";
 import { site } from "@/lib/site";
@@ -18,13 +18,19 @@ const navigationLinks = [
 
 export function Footer() {
   return (
-    <footer className="relative overflow-hidden border-t border-aqua-500/25 bg-[#04151F] pb-24 text-white/75 lg:pb-0">
+    <footer className="relative overflow-hidden bg-[#04151F] pb-24 text-white/75 lg:pb-0">
+      <div aria-hidden className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-aqua-400/70 to-transparent" />
+      <div
+        aria-hidden
+        className="pointer-events-none absolute inset-0"
+        style={{ background: "radial-gradient(55% 40% at 50% 0%, rgb(8 184 196 / 0.12), transparent 70%)" }}
+      />
       {/* Brand Signature Header */}
-      <div className="border-b border-white/10">
+      <div className="relative border-b border-white/10">
         <Container className="flex flex-col gap-4 py-8 sm:flex-row sm:items-center sm:justify-between">
           <Logo tone="light" />
           <div className="flex flex-col gap-1 sm:text-right">
-            <p className="font-display text-sm font-bold tracking-wide text-white">{site.tagline}</p>
+            <p className="font-display text-base font-bold tracking-wide text-water-soft">{site.tagline}</p>
             <p className="text-xs tracking-wider text-aqua-300/90 uppercase">
               Pan-India Waterpark, Aquatic &amp; Turnkey Construction
             </p>
@@ -33,9 +39,10 @@ export function Footer() {
       </div>
 
       {/* Main Directory */}
-      <Container className="grid gap-10 py-12 sm:grid-cols-2 lg:grid-cols-12 lg:py-14">
-        <div className="lg:col-span-4 lg:pr-8">
-          <h2 className="font-display text-[11px] font-bold uppercase tracking-[0.18em] text-aqua-300">
+      <Container className="relative grid grid-cols-2 gap-x-6 gap-y-10 py-12 lg:grid-cols-12 lg:py-14">
+        <div className="col-span-2 lg:col-span-4 lg:pr-8">
+          <h2 className="flex items-center gap-2 font-display text-[11px] font-bold uppercase tracking-[0.18em] text-aqua-300">
+            <span aria-hidden className="h-px w-5 bg-gradient-to-r from-aqua-400 to-transparent" />
             Company
           </h2>
           <p className="mt-4 text-sm leading-relaxed text-white/70">
@@ -52,13 +59,14 @@ export function Footer() {
         </div>
 
         <div className="lg:col-span-2">
-          <h2 className="font-display text-[11px] font-bold uppercase tracking-[0.18em] text-aqua-300">
+          <h2 className="flex items-center gap-2 font-display text-[11px] font-bold uppercase tracking-[0.18em] text-aqua-300">
+            <span aria-hidden className="h-px w-5 bg-gradient-to-r from-aqua-400 to-transparent" />
             Navigation
           </h2>
           <ul className="mt-4 space-y-2 text-sm">
             {navigationLinks.map((l) => (
               <li key={l.href}>
-                <Link href={l.href} className="text-white/75 transition-colors hover:text-white">
+                <Link href={l.href} className="inline-block text-white/75 transition duration-200 hover:translate-x-1 hover:text-aqua-200">
                   {l.label}
                 </Link>
               </li>
@@ -67,33 +75,35 @@ export function Footer() {
         </div>
 
         <div className="lg:col-span-3">
-          <h2 className="font-display text-[11px] font-bold uppercase tracking-[0.18em] text-aqua-300">
+          <h2 className="flex items-center gap-2 font-display text-[11px] font-bold uppercase tracking-[0.18em] text-aqua-300">
+            <span aria-hidden className="h-px w-5 bg-gradient-to-r from-aqua-400 to-transparent" />
             Divisions
           </h2>
           <ul className="mt-4 space-y-2 text-sm">
             {services.map((s) => (
               <li key={s.slug}>
-                <Link href={`/services/${s.slug}`} className="text-white/75 transition-colors hover:text-white">
+                <Link href={`/services/${s.slug}`} className="inline-block text-white/75 transition duration-200 hover:translate-x-1 hover:text-aqua-200">
                   {s.menuLabel}
                 </Link>
               </li>
             ))}
             <li>
-              <Link href="/services#more" className="text-white/75 transition-colors hover:text-white">
+              <Link href="/services#more" className="inline-block text-white/75 transition duration-200 hover:translate-x-1 hover:text-aqua-200">
                 Interior &amp; Infrastructure
               </Link>
             </li>
           </ul>
         </div>
 
-        <div className="lg:col-span-3">
-          <h2 className="font-display text-[11px] font-bold uppercase tracking-[0.18em] text-aqua-300">
+        <div className="col-span-2 lg:col-span-3">
+          <h2 className="flex items-center gap-2 font-display text-[11px] font-bold uppercase tracking-[0.18em] text-aqua-300">
+            <span aria-hidden className="h-px w-5 bg-gradient-to-r from-aqua-400 to-transparent" />
             Contact Desk
           </h2>
           <ul className="mt-4 space-y-3.5 text-sm">
             <li>
               <a href={site.phoneHref} className="group flex items-center gap-3 text-white/85 transition-colors hover:text-sun-400">
-                <Phone aria-hidden className="size-4 shrink-0 text-sun-400" />
+                <span className="grid size-8 shrink-0 place-items-center rounded-full ring-1 bg-sun-400/15 text-sun-400 ring-sun-400/30"><Phone aria-hidden className="size-3.5" /></span>
                 <span className="font-semibold">{site.phoneDisplay}</span>
               </a>
             </li>
@@ -104,20 +114,20 @@ export function Footer() {
                 rel="noopener noreferrer"
                 className="group flex items-center gap-3 text-white/85 transition-colors hover:text-aqua-300"
               >
-                <WhatsAppIcon className="size-4 shrink-0 text-[#25D366]" />
+                <span className="grid size-8 shrink-0 place-items-center rounded-full ring-1 bg-[#25D366]/15 text-[#25D366] ring-[#25D366]/30"><WhatsAppIcon className="size-3.5" /></span>
                 <span className="font-semibold">WhatsApp Consultation</span>
               </a>
             </li>
             <li>
               <a href={`mailto:${site.email}`} className="group flex items-center gap-3 text-white/85 transition-colors hover:text-aqua-300">
-                <Mail aria-hidden className="size-4 shrink-0 text-aqua-300" />
+                <span className="grid size-8 shrink-0 place-items-center rounded-full ring-1 bg-aqua-400/15 text-aqua-300 ring-aqua-400/30"><Mail aria-hidden className="size-3.5" /></span>
                 <span className="text-[13.5px] font-medium">
                   {site.email.split("@")[0]}<wbr />@{site.email.split("@")[1]}
                 </span>
               </a>
             </li>
-            <li className="flex items-start gap-3 text-white/65">
-              <MapPin aria-hidden className="mt-0.5 size-4 shrink-0 text-aqua-300" />
+            <li className="flex items-center gap-3 text-white/65">
+              <span className="grid size-8 shrink-0 place-items-center rounded-full bg-white/5 text-aqua-300 ring-1 ring-white/15"><MapPin aria-hidden className="size-3.5" /></span>
               <span>All India — Site Inspection &amp; Execution</span>
             </li>
           </ul>
@@ -125,12 +135,28 @@ export function Footer() {
       </Container>
 
       {/* Legal Bottom Bar */}
-      <div className="border-t border-white/10">
-        <Container className="flex flex-col gap-2 py-5 text-xs text-white/55 sm:flex-row sm:items-center sm:justify-between">
+      <div className="relative border-t border-white/10 bg-black/20">
+        <Container className="flex flex-col gap-3 py-5 text-xs text-white/55 sm:flex-row sm:items-center sm:justify-between">
           <p>
             © <CopyrightYear /> {site.legalName} All rights reserved.
           </p>
-          <p className="tracking-wide text-white/45">Design · Planning · Engineering · Execution</p>
+          <div className="flex items-center justify-between gap-4">
+            <p className="flex flex-wrap items-center gap-x-2 gap-y-1 uppercase tracking-[0.14em] text-white/45">
+              {["Design", "Planning", "Engineering", "Execution"].map((p, i) => (
+                <span key={p} className="flex items-center gap-2">
+                  {i > 0 && <Droplets aria-hidden className="size-3 text-aqua-400/60" />}
+                  {p}
+                </span>
+              ))}
+            </p>
+            <a
+              href="#"
+              aria-label="Back to top"
+              className="grid size-8 shrink-0 place-items-center rounded-full border border-white/15 bg-white/5 text-white/70 transition hover:-translate-y-0.5 hover:border-aqua-400/50 hover:text-white"
+            >
+              <ArrowUp aria-hidden className="size-3.5" />
+            </a>
+          </div>
         </Container>
       </div>
     </footer>

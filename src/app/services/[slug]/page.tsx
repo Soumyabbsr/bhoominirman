@@ -9,7 +9,7 @@ import { Bubbles, WaveEdge } from "@/components/WaterFx";
 import { ContactForm } from "@/components/ContactForm";
 import { services, getService } from "@/lib/services";
 import { site } from "@/lib/site";
-import { serviceImages } from "@/lib/images";
+import { serviceImages, serviceShowcase } from "@/lib/images";
 
 export function generateStaticParams() {
   return services.map((s) => ({ slug: s.slug }));
@@ -28,6 +28,8 @@ const formType: Record<string, string> = {
   "resort-hotel-construction": "resort-hotel",
   "residential-construction": "residential",
   "commercial-construction": "commercial",
+  "kids-playground-equipment": "kids-playground",
+  "kids-rope-adventure": "rope-adventure",
 };
 
 export default async function ServicePage({ params }: { params: Promise<{ slug: string }> }) {
@@ -37,6 +39,14 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
   const Icon = s.icon;
   const others = services.filter((o) => o.slug !== s.slug);
   const gallery = serviceImages[s.slug].gallery;
+  const showcase = serviceShowcase[s.slug];
+  // Items can be grouped (e.g. rope adventure activities); numbering runs across groups.
+  const groups: { name?: string; items: { it: (typeof s.services)[number]; i: number }[] }[] = [];
+  s.services.forEach((it, i) => {
+    const last = groups[groups.length - 1];
+    if (last && last.name === it.group) last.items.push({ it, i });
+    else groups.push({ name: it.group, items: [{ it, i }] });
+  });
   const facts = [
     { value: String(s.services.length), label: "Scopes" },
     { value: `${s.process.length}-Stage`, label: "Process" },
@@ -131,32 +141,87 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
         <WaveEdge fill="#F6FBFC" position="top" />
         <Container>
           <SectionHeading eyebrow="What We Build" title={s.servicesTitle} />
-          <ol className="mt-10 grid gap-4 sm:mt-14 sm:grid-cols-2 sm:gap-5 lg:grid-cols-3">
-            {s.services.map((it, i) => (
-              <li
-                key={it.title}
-                data-reveal
-                style={{ ["--reveal-delay" as string]: `${(i % 3) * 70}ms` }}
-                className="group relative overflow-hidden rounded-xl border border-line bg-white p-6 shadow-soft transition-all duration-300 hover:-translate-y-1 hover:border-aqua-400/60 hover:shadow-lift sm:p-7"
-              >
-                <span
-                  aria-hidden
-                  className="absolute inset-x-0 top-0 h-1 origin-left scale-x-0 bg-linear-to-r from-aqua-500 via-aqua-300 to-sun-400 transition-transform duration-500 group-hover:scale-x-100"
-                />
-                <div className="flex items-start gap-4">
-                  <span className="grid size-10 shrink-0 place-items-center rounded-full bg-aqua-50 font-display text-sm font-extrabold text-aqua-700 ring-1 ring-aqua-200 transition-colors duration-300 group-hover:bg-linear-to-b group-hover:from-aqua-400 group-hover:to-aqua-600 group-hover:text-navy-950 group-hover:ring-transparent">
-                    {String(i + 1).padStart(2, "0")}
-                  </span>
-                  <div>
-                    <h3 className="font-display text-[17px] font-bold leading-snug text-navy-950">{it.title}</h3>
-                    <p className="mt-1.5 text-[14px] leading-relaxed text-muted">{it.text}</p>
+          <div className="mt-10 space-y-10 sm:mt-14 sm:space-y-12">
+            {groups.map((g) => (
+              <div key={g.name ?? "all"}>
+                {g.name && (
+                  <div data-reveal className="mb-5 flex items-center gap-3">
+                    <h3 className="font-display text-lg font-extrabold text-navy-950 sm:text-xl">{g.name}</h3>
+                    <span className="rounded-full bg-aqua-500/12 px-2.5 py-0.5 text-xs font-bold text-aqua-700">{g.items.length}</span>
+                    <span aria-hidden className="h-px flex-1 bg-linear-to-r from-aqua-400/50 to-transparent" />
                   </div>
-                </div>
-              </li>
+                )}
+                <ol className="grid gap-4 sm:grid-cols-2 sm:gap-5 lg:grid-cols-3">
+                  {g.items.map(({ it, i }) => (
+                    <li
+                      key={it.title}
+                      data-reveal
+                      style={{ ["--reveal-delay" as string]: `${(i % 3) * 70}ms` }}
+                      className="group relative overflow-hidden rounded-xl border border-line bg-white p-6 shadow-soft transition-all duration-300 hover:-translate-y-1 hover:border-aqua-400/60 hover:shadow-lift sm:p-7"
+                    >
+                      <span
+                        aria-hidden
+                        className="absolute inset-x-0 top-0 h-1 origin-left scale-x-0 bg-linear-to-r from-aqua-500 via-aqua-300 to-sun-400 transition-transform duration-500 group-hover:scale-x-100"
+                      />
+                      <div className="flex items-start gap-4">
+                        <span className="grid size-10 shrink-0 place-items-center rounded-full bg-aqua-50 font-display text-sm font-extrabold text-aqua-700 ring-1 ring-aqua-200 transition-colors duration-300 group-hover:bg-linear-to-b group-hover:from-aqua-400 group-hover:to-aqua-600 group-hover:text-navy-950 group-hover:ring-transparent">
+                          {String(i + 1).padStart(2, "0")}
+                        </span>
+                        <div>
+                          <h3 className="font-display text-[17px] font-bold leading-snug text-navy-950">{it.title}</h3>
+                          <p className="mt-1.5 text-[14px] leading-relaxed text-muted">{it.text}</p>
+                        </div>
+                      </div>
+                    </li>
+                  ))}
+                </ol>
+              </div>
             ))}
-          </ol>
+          </div>
         </Container>
       </section>
+
+      {/* ───────── PHOTO GALLERY (only where supplied) ───────── */}
+      {showcase && (
+        <section className="relative bg-white py-16 sm:py-24">
+          <WaveEdge fill="#ffffff" position="top" />
+          <Container>
+            <SectionHeading
+              eyebrow="Gallery"
+              title={
+                <>
+                  See It <span className="text-water-deep">In Action</span>
+                </>
+              }
+            />
+            <ul className="mt-10 grid grid-cols-2 gap-3 sm:mt-14 sm:grid-cols-3 sm:gap-4 lg:grid-cols-5">
+              {showcase.map((photo, i) => (
+                <li
+                  key={photo.src}
+                  data-reveal
+                  style={{ ["--reveal-delay" as string]: `${i * 60}ms` }}
+                  className={i === showcase.length - 1 ? "max-sm:col-span-2" : undefined}
+                >
+                  <figure className="group relative isolate h-full overflow-hidden rounded-xl bg-navy-950 shadow-float">
+                    <div className={`relative ${i === showcase.length - 1 ? "aspect-[3/4] max-sm:aspect-[16/10]" : "aspect-[3/4]"}`}>
+                      <Image
+                        src={photo.src}
+                        alt={photo.alt}
+                        fill
+                        sizes="(min-width: 1024px) 20vw, (min-width: 640px) 33vw, 50vw"
+                        className="object-cover transition-transform duration-700 group-hover:scale-[1.06]"
+                      />
+                    </div>
+                    <figcaption className="absolute inset-x-0 bottom-0 bg-linear-to-t from-navy-950/90 to-transparent px-3 pb-3 pt-10 text-[12.5px] font-semibold leading-snug text-white opacity-0 transition-opacity duration-300 group-hover:opacity-100 max-lg:opacity-100">
+                      {photo.alt}
+                    </figcaption>
+                  </figure>
+                </li>
+              ))}
+            </ul>
+          </Container>
+        </section>
+      )}
 
       {/* ───────── PROCESS (deep water, flowing pipe) ───────── */}
       <section className="bg-deepwater relative py-16 text-white sm:py-24">
@@ -200,9 +265,9 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
           <WaveEdge fill="#ffffff" position="top" />
           <Container>
             <SectionHeading
-              eyebrow="Add-ons"
+              eyebrow={s.extrasText ? "Where We Build" : "Add-ons"}
               title={s.extrasTitle!}
-              text="Depending on project requirements, we can also incorporate:"
+              text={s.extrasText ?? "Depending on project requirements, we can also incorporate:"}
             />
             <ul className="mx-auto mt-10 flex max-w-4xl flex-wrap justify-center gap-2.5 sm:mt-12 sm:gap-3">
               {s.extras.map((e) => (

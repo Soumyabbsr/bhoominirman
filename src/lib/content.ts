@@ -75,7 +75,7 @@ export const aquaticServices: AquaticServiceCard[] = [
     title: "Wave Pool Engineering",
     description: "RCC wave basins, surge chambers & hydraulics.",
     href: "/services/water-park-construction",
-    image: img.rooftopPool,
+    image: img.wavePool,
   },
   {
     code: "04",
@@ -96,7 +96,7 @@ export const aquaticServices: AquaticServiceCard[] = [
     title: "Filtration & Aquatic MEP",
     description: "Sand filters, pumps, balancing tanks & piping.",
     href: "/services/swimming-pool-construction",
-    image: img.gardenPool,
+    image: img.filtrationPlant,
   },
   {
     code: "07",
@@ -145,7 +145,7 @@ export const featuredProjectSlots: FeaturedProjectSlot[] = [
     location: "Pan-India",
     description: "RCC wave basin with steel slide tower foundations.",
     href: "/projects",
-    image: img.waterSlides,
+    image: img.wavePool,
   },
   {
     id: "resort-infinity-pool",
@@ -293,6 +293,7 @@ export const faqs = [
 export const projectCategories = [
   "Water Parks",
   "Swimming Pools",
+  "Kids Play & Adventure",
   "Resorts & Hotels",
   "Residential",
   "Commercial",
@@ -304,6 +305,8 @@ export const projectTypes = [
   { value: "swimming-pool", label: "Swimming Pool Construction" },
   { value: "resort-hotel", label: "Resort / Hotel Aquatic Facilities" },
   { value: "lazy-river", label: "Lazy River / Kids Splash Zone" },
+  { value: "kids-playground", label: "Kids Playground Equipment" },
+  { value: "rope-adventure", label: "Kids Rope Adventure Activities" },
   { value: "residential", label: "Residential (House / Villa / Farmhouse)" },
   { value: "commercial", label: "Commercial (Mall / Office / Showroom)" },
   { value: "industrial", label: "Industrial / Infrastructure" },

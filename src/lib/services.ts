@@ -6,10 +6,12 @@ import {
   Building2,
   PaintRoller,
   Factory,
+  Puzzle,
+  Mountain,
   type LucideIcon,
 } from "lucide-react";
 
-export type ServiceItem = { title: string; text: string };
+export type ServiceItem = { title: string; text: string; group?: string };
 export type ProcessStep = { title: string; text?: string };
 
 export type Service = {
@@ -28,6 +30,7 @@ export type Service = {
   processTitle: string;
   process: ProcessStep[];
   extrasTitle?: string;
+  extrasText?: string;
   extras?: string[];
   whyTitle: string;
   why: string[];
@@ -321,6 +324,135 @@ export const services: Service[] = [
       signature: "Building Spaces for Business Success.",
     },
     imageSlots: ["Commercial complex", "Office building", "Showroom"],
+  },
+  {
+    slug: "kids-playground-equipment",
+    menuLabel: "Kids Playground Equipment",
+    short: "Slides, swings, trampolines, multi-play stations and complete playgrounds for every space.",
+    icon: Puzzle,
+    accent: "sun",
+    eyebrow: "Kids Playground Equipment",
+    title: "Kids Playground Equipment",
+    subtitle: "Fun, Creativity & Outdoor Play for Every Child!",
+    intro: [
+      "Bhoomi Nirman Builder & Developers Pvt. Ltd. offers a wide range of Kids Playground Equipment designed to make outdoor play exciting, enjoyable and engaging for children. We design and develop attractive playgrounds for schools, resorts, hotels, amusement parks, water parks, gardens and recreational spaces.",
+      "Our playground equipment encourages physical activity, creativity, social interaction and healthy development among children. From colorful slides and swings to multi-play stations, we provide customized playground solutions according to your available space and project requirements.",
+    ],
+    servicesTitle: "Our Kids Playground Equipment",
+    services: [
+      { title: "Kids Jumping Trampoline", text: "Bouncy trampolines that keep children active and entertained." },
+      { title: "Playground Swings for Children", text: "Classic and colorful swings for safe, everyday outdoor fun." },
+      { title: "Kids Chair-Type Merry-Go-Round", text: "Chair-style merry-go-rounds that children can enjoy together." },
+      { title: "FRP Playground Dinosaur Slide", text: "Eye-catching dinosaur-themed slides made in FRP." },
+      { title: "Multi Play Station Playground Equipment", text: "Combined slides, climbers and platforms in one play station." },
+      { title: "Kids Slides & Climbing Structures", text: "Slides and climbing frames that build strength and confidence." },
+      { title: "Outdoor Play Equipment", text: "Durable equipment planned for open-air play areas." },
+      { title: "Interactive Play Structures", text: "Play structures that encourage creativity and group play." },
+    ],
+    processTitle: "How We Build Your Playground",
+    process: [
+      { title: "Consultation & Requirement Study" },
+      { title: "Site Visit & Space Planning" },
+      { title: "Playground Layout & Equipment Selection" },
+      { title: "Estimation & Quotation" },
+      { title: "Professional Installation" },
+      { title: "Final Inspection & Handover" },
+    ],
+    extrasTitle: "Our Playground Solutions",
+    extrasText: "Playgrounds planned for every kind of space:",
+    extras: [
+      "School & College Playgrounds",
+      "Resort & Hotel Kids Play Areas",
+      "Water Park Kids Zones",
+      "Amusement Park Playgrounds",
+      "Farmhouse & Garden Play Areas",
+      "Indoor & Outdoor Kids Play Zones",
+    ],
+    whyTitle: "Why Choose Us?",
+    why: [
+      "Customized Playground Designs",
+      "Attractive & Colorful Equipment",
+      "Quality Materials",
+      "Safety-Focused Planning",
+      "Professional Installation",
+      "Complete Project Execution",
+    ],
+    cta: {
+      title: "We Turn Empty Spaces into Exciting Playgrounds!",
+      text: "Contact Bhoomi Nirman Builder & Developers Pvt. Ltd. for complete Kids Playground Equipment solutions across India.",
+      signature: "Fun, Creativity & Outdoor Play for Every Child.",
+    },
+    imageSlots: ["Playground", "Multi play station", "Kids slides"],
+  },
+  {
+    slug: "kids-rope-adventure",
+    menuLabel: "Kids Rope Adventure Activities",
+    short: "Rope bridges, tyre climbing, net courses, swings and zip lines for adventure zones.",
+    icon: Mountain,
+    accent: "sun",
+    eyebrow: "Kids Rope Adventure Activities",
+    title: "Kids Rope Adventure Activities",
+    subtitle: "Challenge Yourself, Explore & Experience Adventure!",
+    intro: [
+      "Bhoomi Nirman Builder & Developers Pvt. Ltd. provides exciting Kids Rope Adventure Activities designed to bring fun, challenges and adventure to children. Our rope adventure courses include a variety of balancing, climbing, swinging and obstacle activities that help children develop confidence, coordination, physical strength and teamwork.",
+      "We design customized rope adventure courses for amusement parks, resorts, water parks, schools, adventure parks and recreational destinations.",
+    ],
+    servicesTitle: "Our Kids Rope Adventure Activities",
+    services: [
+      { group: "Bridge & Balancing Activities", title: "Burma Bridge", text: "A rope bridge crossed with hand ropes on both sides." },
+      { group: "Bridge & Balancing Activities", title: "Swing Ladder", text: "A hanging ladder that tests grip and balance." },
+      { group: "Bridge & Balancing Activities", title: "Tyre Bridge", text: "A walkway of tyres strung between supports." },
+      { group: "Bridge & Balancing Activities", title: "Loop the Bridge", text: "A looped rope crossing that builds coordination." },
+      { group: "Bridge & Balancing Activities", title: "Catwalk", text: "A narrow beam walk with rope support." },
+      { group: "Bridge & Balancing Activities", title: "Balancing Beam", text: "A raised beam for practising steady balance." },
+      { group: "Bridge & Balancing Activities", title: "Stepping Beam", text: "Separate stepping beams crossed one by one." },
+      { group: "Bridge & Balancing Activities", title: "Zigzag Bridge", text: "A zigzag crossing that changes direction at every turn." },
+      { group: "Bridge & Balancing Activities", title: "Tyre Swinging Bridge", text: "Suspended tyres that sway as children cross." },
+      { group: "Climbing Activities", title: "Wall Climbing", text: "A climbing wall with holds for every skill level." },
+      { group: "Climbing Activities", title: "Tyre Climbing", text: "A tyre wall to climb up and over." },
+      { group: "Climbing Activities", title: "Net Climbing", text: "A rope net climbed upward with hands and feet." },
+      { group: "Climbing Activities", title: "Net Crossing", text: "A horizontal rope net crossed from end to end." },
+      { group: "Climbing Activities", title: "Commando Net", text: "A large commando-style net obstacle." },
+      { group: "Climbing Activities", title: "Monkey Crawling", text: "A hand-over-hand rope crawl." },
+      { group: "Swinging & Adventure Activities", title: "Plain Swing", text: "A classic rope swing." },
+      { group: "Swinging & Adventure Activities", title: "Tyre Swing", text: "A tyre seat swing for one or more children." },
+      { group: "Swinging & Adventure Activities", title: "Tarzan Swing", text: "A rope swing across an open gap." },
+      { group: "Swinging & Adventure Activities", title: "Zip Line", text: "A cable ride from one platform to another." },
+    ],
+    processTitle: "How We Build Your Adventure Course",
+    process: [
+      { title: "Consultation & Requirement Study" },
+      { title: "Site Visit & Space Planning" },
+      { title: "Course Design & Activity Selection" },
+      { title: "Estimation & Quotation" },
+      { title: "Professional Installation" },
+      { title: "Final Inspection & Handover" },
+    ],
+    extrasTitle: "Our Rope Adventure Solutions",
+    extrasText: "Adventure courses planned for every kind of destination:",
+    extras: [
+      "Kids Rope Adventure Park",
+      "Outdoor Obstacle Courses",
+      "Multi-Activity Adventure Zones",
+      "School Adventure Play Areas",
+      "Resort & Hotel Adventure Zones",
+      "Amusement & Theme Park Activities",
+    ],
+    whyTitle: "Why Choose Us?",
+    why: [
+      "Customized Adventure Course Design",
+      "Multiple Obstacle Activities",
+      "Quality Construction & Materials",
+      "Safety-Focused Design",
+      "Professional Installation",
+      "Complete Design-to-Execution Services",
+    ],
+    cta: {
+      title: "Build an Exciting World of Adventure for Kids!",
+      text: "Contact Bhoomi Nirman Builder & Developers Pvt. Ltd. for complete Kids Rope Adventure Activities across India.",
+      signature: "Challenge Yourself, Explore & Experience Adventure.",
+    },
+    imageSlots: ["Rope bridge", "Tyre climbing", "Zip line"],
   },
 ];
 
