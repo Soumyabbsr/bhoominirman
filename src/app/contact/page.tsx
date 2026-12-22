@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { ArrowRight, Clock, Mail, MapPin, Phone } from "lucide-react";
+import { ArrowRight, Building2, Clock, Mail, MapPin, Phone } from "lucide-react";
 import { Container, SectionHeading } from "@/components/ui";
 import { WaveEdge } from "@/components/WaterFx";
 import { FAQ, PageHero } from "@/components/Sections";
@@ -8,10 +8,13 @@ import { WhatsAppIcon } from "@/components/Interactive";
 import { faqs } from "@/lib/content";
 import { site } from "@/lib/site";
 import { pageHeroImages } from "@/lib/images";
+import { JsonLd, breadcrumbLd } from "@/components/JsonLd";
 
 export const metadata: Metadata = {
-  title: "Contact Us – Free Consultation",
-  description: "Get a free consultation for your water park, swimming pool, resort, hotel, residential or commercial project anywhere in India.",
+  title: "Contact – Free Water Park & Pool Consultation",
+  description:
+    "Free consultation for water park & swimming pool projects. Call +91 97022 22110. Head office: Vasai East, Palghar, Maharashtra. Branches: Rajasthan, UP.",
+  alternates: { canonical: "/contact" },
 };
 
 export default function ContactPage() {
@@ -20,11 +23,38 @@ export default function ContactPage() {
     { icon: Phone, label: "Call us", value: site.phoneDisplay, href: site.phoneHref, iconClass: "bg-linear-to-b from-sun-400 to-sun-500 text-navy-950" },
     { icon: WhatsAppIcon, label: "WhatsApp", value: "Chat with our team", href: site.whatsappHref, iconClass: "bg-[#128C7E] text-white" },
     { icon: Mail, label: "Email", value: site.email, href: `mailto:${site.email}`, iconClass: "bg-linear-to-b from-aqua-400 to-aqua-600 text-navy-950" },
-    { icon: MapPin, label: "Service area", value: "Projects across India", href: undefined, iconClass: "bg-navy-950 text-aqua-300" },
+    {
+      icon: MapPin,
+      label: "Head Office",
+      value: `${site.headOffice.line1} ${site.headOffice.line2}`,
+      href: site.headOffice.mapsHref,
+      iconClass: "bg-navy-950 text-aqua-300",
+    },
+    {
+      icon: Building2,
+      label: "Branches",
+      value: `${site.branches.join(" · ")} · Projects across India`,
+      href: undefined,
+      iconClass: "bg-navy-950 text-aqua-300",
+    },
   ];
 
   return (
     <>
+      <JsonLd
+        data={[
+          {
+            "@context": "https://schema.org",
+            "@type": "FAQPage",
+            mainEntity: faqs.map((f) => ({
+              "@type": "Question",
+              name: f.q,
+              acceptedAnswer: { "@type": "Answer", text: f.a },
+            })),
+          },
+          breadcrumbLd(site.url, [{ name: "Contact", path: "/contact" }]),
+        ]}
+      />
       <PageHero
         image={pageHeroImages.contact}
         eyebrow="Contact Us"
@@ -54,7 +84,9 @@ export default function ContactPage() {
                     </span>
                     <span className="min-w-0 flex-1">
                       <span className="block text-[11px] font-bold uppercase tracking-[0.14em] text-muted">{label}</span>
-                      <span className="block break-all font-display text-[15px] font-bold text-navy-950 transition-colors group-hover:text-aqua-700 sm:text-base">
+                      <span
+                        className={`block font-display text-[15px] font-bold text-navy-950 transition-colors group-hover:text-aqua-700 sm:text-base ${label === "Email" ? "break-all" : "break-words leading-snug"}`}
+                      >
                         {value}
                       </span>
                     </span>

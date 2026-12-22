@@ -1,4 +1,6 @@
 export const site = {
+  /** Live domain. Override with NEXT_PUBLIC_SITE_URL if the site moves. */
+  url: (process.env.NEXT_PUBLIC_SITE_URL || "https://www.bhoominirman.com").replace(/\/$/, ""),
   name: "Bhoomi Nirman",
   legalName: "Bhoomi Nirman Builder & Developers Pvt. Ltd.",
   tagline: "Building Dreams. Creating Landmarks.",
@@ -12,6 +14,18 @@ export const site = {
     encodeURIComponent("Hello Bhoomi Nirman, I would like to discuss a waterpark or aquatic construction project."),
   email: "sunilprajapati@bhoominirman.com",
   serviceArea: "All India",
+  headOffice: {
+    line1: "MK Star Compound, Gala No. 04/192, Jabar Pada,",
+    line2: "Nala Sopara Phata, Vasai East, Palghar 401208, Maharashtra",
+    street: "MK Star Compound, Gala No. 04/192, Jabar Pada, Nala Sopara Phata",
+    locality: "Vasai East",
+    region: "Maharashtra",
+    postalCode: "401208",
+    mapsHref:
+      "https://www.google.com/maps/search/?api=1&query=" +
+      encodeURIComponent("MK Star Compound, Jabar Pada, Nala Sopara Phata, Vasai East, Palghar 401208, Maharashtra"),
+  },
+  branches: ["Rajasthan", "Uttar Pradesh"],
   pillars: ["Design", "Planning", "Construction", "Execution"],
 } as const;
 

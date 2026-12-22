@@ -278,7 +278,7 @@ export const faqs = [
   },
   {
     q: "Which areas do you serve?",
-    a: "We execute waterpark, swimming pool, resort, hotel, residential, and commercial construction projects across India.",
+    a: "Our head office is in Vasai East, Palghar (Mumbai region, Maharashtra), with branches in Rajasthan and Uttar Pradesh. We execute water park, swimming pool, resort, hotel, residential and commercial construction projects across India.",
   },
   {
     q: "Can you add a swimming pool or water attractions to an existing resort?",

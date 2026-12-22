@@ -31,11 +31,13 @@ import { Bubbles, WaveEdge } from "@/components/WaterFx";
 import {
   aquaticServices,
   featuredProjectSlots,
+  faqs,
   homepageProcess,
   whyChooseUs,
 } from "@/lib/content";
+import { FAQ } from "@/components/Sections";
 import { img } from "@/lib/images";
-import { getService } from "@/lib/services";
+import { getService, services } from "@/lib/services";
 import { site } from "@/lib/site";
 
 const NAVY_950 = "#061E2B";
@@ -459,6 +461,76 @@ export default function Home() {
             <ButtonLink href="/process" variant="ghostDark" arrow>
               See the Full Process
             </ButtonLink>
+          </div>
+        </Container>
+      </section>
+
+      {/* ───────── AREAS WE SERVE + FAQ (local SEO content) ───────── */}
+      <section aria-labelledby="areas-heading" className="bg-poolside relative py-16 sm:py-24">
+        <WaveEdge fill={POOLSIDE} position="top" />
+        <Container className="grid gap-12 lg:grid-cols-12 lg:gap-14">
+          <div className="lg:col-span-5">
+            <Eyebrow>Areas We Serve</Eyebrow>
+            <h2 id="areas-heading" className="mt-3 font-display text-3xl font-extrabold leading-tight tracking-tight text-navy-950 sm:text-4xl">
+              Water Park &amp; Pool Construction <span className="text-water-deep">Across India</span>
+            </h2>
+            <p className="mt-4 text-[15px] leading-relaxed text-body">
+              {site.legalName} is a water park construction and swimming pool construction company headquartered in Vasai
+              East, Palghar, in the Mumbai region of Maharashtra, with branches in Rajasthan and Uttar Pradesh. We plan,
+              design and build water parks, wave pools, water slides, lazy rivers, swimming pools, resorts, kids playgrounds
+              and rope adventure courses for clients anywhere in India.
+            </p>
+
+            <div className="mt-6 flex items-start gap-3 rounded-xl border border-line bg-white p-4 shadow-soft">
+              <span className="grid size-10 shrink-0 place-items-center rounded-lg bg-navy-950 text-aqua-300">
+                <MapPin aria-hidden className="size-5" />
+              </span>
+              <address className="text-sm not-italic leading-relaxed text-body">
+                <strong className="block font-display text-[15px] text-navy-950">Head Office</strong>
+                {site.headOffice.line1} {site.headOffice.line2}
+                <a
+                  href={site.headOffice.mapsHref}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="mt-1 block font-semibold text-aqua-700 underline-offset-4 hover:underline"
+                >
+                  View on Google Maps
+                </a>
+              </address>
+            </div>
+
+            <ul aria-label="Regions we serve" className="mt-5 flex flex-wrap gap-2">
+              {["Maharashtra", "Mumbai Region", "Palghar & Vasai", ...site.branches, "Pan-India Projects"].map((r) => (
+                <li
+                  key={r}
+                  className="rounded-full border border-aqua-200 bg-white px-3.5 py-1.5 text-[13px] font-semibold text-navy-900"
+                >
+                  {r}
+                </li>
+              ))}
+            </ul>
+
+            <ul className="mt-6 space-y-2 text-sm">
+              {services.map((sv) => (
+                <li key={sv.slug}>
+                  <Link
+                    href={`/services/${sv.slug}`}
+                    className="group inline-flex items-center gap-2 font-semibold text-navy-900 hover:text-aqua-700"
+                  >
+                    <ArrowRight aria-hidden className="size-3.5 text-aqua-500 transition-transform group-hover:translate-x-0.5" />
+                    {sv.menuLabel} in India
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <div className="lg:col-span-7">
+            <Eyebrow>FAQ</Eyebrow>
+            <h2 className="mt-3 mb-6 font-display text-3xl font-extrabold leading-tight tracking-tight text-navy-950 sm:text-4xl">
+              Questions Clients <span className="text-water-deep">Ask Us</span>
+            </h2>
+            <FAQ items={faqs} />
           </div>
         </Container>
       </section>

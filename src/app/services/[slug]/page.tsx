@@ -10,6 +10,7 @@ import { ContactForm } from "@/components/ContactForm";
 import { services, getService } from "@/lib/services";
 import { site } from "@/lib/site";
 import { serviceImages, serviceShowcase } from "@/lib/images";
+import { JsonLd, breadcrumbLd } from "@/components/JsonLd";
 
 export function generateStaticParams() {
   return services.map((s) => ({ slug: s.slug }));
@@ -19,8 +20,63 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const { slug } = await params;
   const s = getService(slug);
   if (!s) return {};
-  return { title: `${s.title} in India`, description: `${s.subtitle}. ${s.short}` };
+  const cover = serviceImages[s.slug]?.cover;
+  const meta = seo[s.slug] ?? { title: `${s.title} in India`, description: s.short };
+  return {
+    title: meta.title,
+    description: meta.description,
+    keywords: [s.title, s.menuLabel, `${s.menuLabel} in India`, `${s.menuLabel} Maharashtra`, `${s.menuLabel} Rajasthan`, `${s.menuLabel} Uttar Pradesh`, ...s.services.slice(0, 8).map((i) => i.title)],
+    alternates: { canonical: `/services/${s.slug}` },
+    openGraph: {
+      type: "website",
+      url: `/services/${s.slug}`,
+      siteName: site.legalName,
+      locale: "en_IN",
+      title: `${meta.title} | Bhoomi Nirman`,
+      description: meta.description,
+      ...(cover ? { images: [{ url: cover.src, alt: cover.alt }] } : {}),
+    },
+  };
 }
+
+/* Search titles (≤ ~45 chars before " | Bhoomi Nirman") and descriptions (≤ 155 chars). */
+const seo: Record<string, { title: string; description: string }> = {
+  "water-park-construction": {
+    title: "Water Park Construction Company in India",
+    description:
+      "Turnkey water park construction in India: master planning, wave pools, water slides, lazy rivers, filtration & civil work. Free consultation.",
+  },
+  "swimming-pool-construction": {
+    title: "Swimming Pool Construction in India",
+    description:
+      "Residential, commercial, infinity & overflow swimming pools with filtration, lighting and decking. Pool contractor based in Vasai, Palghar.",
+  },
+  "resort-hotel-construction": {
+    title: "Resort & Hotel Construction in India",
+    description:
+      "Resort and hotel construction with pools, water attractions, banquet halls and landscaping, planned and built as one turnkey project.",
+  },
+  "residential-construction": {
+    title: "Villa & Bungalow Construction",
+    description:
+      "Villas, bungalows, farmhouses and private homes with swimming pools: design, civil construction and finishing by Bhoomi Nirman.",
+  },
+  "commercial-construction": {
+    title: "Commercial Building Construction",
+    description:
+      "Commercial complexes, offices, showrooms and shops: planning, structural and civil construction and finishing across India.",
+  },
+  "kids-playground-equipment": {
+    title: "Kids Playground Equipment in India",
+    description:
+      "Kids playground equipment for schools, resorts, parks & societies: multi-play stations, slides, swings, climbers and tyre play, planned & installed.",
+  },
+  "kids-rope-adventure": {
+    title: "Kids Rope Adventure Course & Activities",
+    description:
+      "Rope adventure courses for kids: rope bridges, tyre bridges, climbing nets, zip lines and swings for resorts, water parks and schools.",
+  },
+};
 
 const formType: Record<string, string> = {
   "water-park-construction": "water-park",
@@ -38,6 +94,21 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
   if (!s) notFound();
   const Icon = s.icon;
   const others = services.filter((o) => o.slug !== s.slug);
+  const serviceLd = {
+    "@context": "https://schema.org",
+    "@type": "Service",
+    name: s.title,
+    serviceType: s.menuLabel,
+    description: `${s.subtitle}. ${s.short}`,
+    url: `${site.url}/services/${s.slug}`,
+    provider: { "@id": `${site.url}/#business` },
+    areaServed: { "@type": "Country", name: "India" },
+    hasOfferCatalog: {
+      "@type": "OfferCatalog",
+      name: s.title,
+      itemListElement: s.services.map((i) => ({ "@type": "Offer", itemOffered: { "@type": "Service", name: i.title } })),
+    },
+  };
   const gallery = serviceImages[s.slug].gallery;
   const showcase = serviceShowcase[s.slug];
   // Items can be grouped (e.g. rope adventure activities); numbering runs across groups.
@@ -55,6 +126,15 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
 
   return (
     <>
+      <JsonLd
+        data={[
+          serviceLd,
+          breadcrumbLd(site.url, [
+            { name: "Services", path: "/services" },
+            { name: s.menuLabel, path: `/services/${s.slug}` },
+          ]),
+        ]}
+      />
       <PageHero
         image={serviceImages[s.slug].cover}
         eyebrow={s.eyebrow}

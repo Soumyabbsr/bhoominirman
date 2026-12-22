@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowRight, ArrowUp, Droplets, Mail, MapPin, Phone } from "lucide-react";
+import { ArrowRight, ArrowUp, Droplets, Mail, MapPin, Phone, Building2 } from "lucide-react";
 import { Logo } from "./Logo";
 import { Container } from "./ui";
 import { site } from "@/lib/site";
@@ -126,9 +126,26 @@ export function Footer() {
                 </span>
               </a>
             </li>
-            <li className="flex items-center gap-3 text-white/65">
-              <span className="grid size-8 shrink-0 place-items-center rounded-full bg-white/5 text-aqua-300 ring-1 ring-white/15"><MapPin aria-hidden className="size-3.5" /></span>
-              <span>All India — Site Inspection &amp; Execution</span>
+            <li>
+              <a
+                href={site.headOffice.mapsHref}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group flex items-start gap-3 text-white/70 transition-colors hover:text-aqua-200"
+              >
+                <span className="grid size-8 shrink-0 place-items-center rounded-full bg-white/5 text-aqua-300 ring-1 ring-white/15"><MapPin aria-hidden className="size-3.5" /></span>
+                <span className="text-[13px] leading-relaxed">
+                  <span className="block text-[10.5px] font-bold uppercase tracking-[0.14em] text-aqua-300">Head Office</span>
+                  {site.headOffice.line1} {site.headOffice.line2}
+                </span>
+              </a>
+            </li>
+            <li className="flex items-start gap-3 text-white/70">
+              <span className="grid size-8 shrink-0 place-items-center rounded-full bg-white/5 text-aqua-300 ring-1 ring-white/15"><Building2 aria-hidden className="size-3.5" /></span>
+              <span className="text-[13px] leading-relaxed">
+                <span className="block text-[10.5px] font-bold uppercase tracking-[0.14em] text-aqua-300">Branches</span>
+                {site.branches.join(" · ")}
+              </span>
             </li>
           </ul>
         </div>

@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import { JsonLd, breadcrumbLd } from "@/components/JsonLd";
+import { site } from "@/lib/site";
 import { ButtonLink, Container, SectionHeading } from "@/components/ui";
 import { Bubbles, WaveEdge } from "@/components/WaterFx";
 import { CTABand, PageHero, ProcessSteps } from "@/components/Sections";
@@ -7,14 +9,17 @@ import { getService } from "@/lib/services";
 import { pageHeroImages } from "@/lib/images";
 
 export const metadata: Metadata = {
-  title: "Our Work Process",
-  description: "A systematic 6-step approach from consultation and site visit to construction, inspection and handover.",
+  title: "Our Process – Site Visit to Handover",
+  description:
+    "How we build water parks and pools: consultation, site visit, design, estimate & BOQ, construction, testing and handover. One team, start to finish.",
+  alternates: { canonical: "/process" },
 };
 
 export default function ProcessPage() {
   const wp = getService("water-park-construction")!;
   return (
     <>
+      <JsonLd data={breadcrumbLd(site.url, [{ name: "Our Process", path: "/process" }])} />
       <PageHero
         image={pageHeroImages.process}
         eyebrow="Our Work Process"

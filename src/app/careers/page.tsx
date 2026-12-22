@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { JsonLd, breadcrumbLd } from "@/components/JsonLd";
 import { Briefcase, Clock, GraduationCap, Mail, Phone, MapPin } from "lucide-react";
 import { ButtonLink, Container, SectionHeading } from "@/components/ui";
 import { Bubbles, WaveEdge } from "@/components/WaterFx";
@@ -8,13 +9,16 @@ import { site } from "@/lib/site";
 import { pageHeroImages } from "@/lib/images";
 
 export const metadata: Metadata = {
-  title: "Careers – Join Our Team",
-  description: "Current openings at Bhoomi Nirman: civil engineers, site engineers, architects, project managers, technicians and more.",
+  title: "Careers – Civil & Site Engineer Jobs",
+  description:
+    "Jobs at Bhoomi Nirman for civil engineers, site engineers, architects, project managers and technicians in Maharashtra, Rajasthan & Uttar Pradesh.",
+  alternates: { canonical: "/careers" },
 };
 
 export default function CareersPage() {
   return (
     <>
+      <JsonLd data={breadcrumbLd(site.url, [{ name: "Careers", path: "/careers" }])} />
       <PageHero
         image={pageHeroImages.careers}
         eyebrow="Careers – Join Our Team"

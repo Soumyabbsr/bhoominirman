@@ -6,6 +6,8 @@ import { Footer } from "@/components/Footer";
 import { FloatingWhatsApp, MobileActionBar, RevealObserver } from "@/components/Interactive";
 import { EnquiryPopup } from "@/components/EnquiryPopup";
 import { site } from "@/lib/site";
+import { services } from "@/lib/services";
+import { JsonLd } from "@/components/JsonLd";
 
 const inter = Inter({
   subsets: ["latin"],
@@ -22,31 +24,63 @@ const manrope = Manrope({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://www.bhoominirman.com"),
+  metadataBase: new URL(site.url),
   title: {
-    default: "Waterpark Design, Engineering & Construction Company in India | Bhoomi Nirman",
-    template: "%s | Bhoomi Nirman Builder & Developers",
+    default: "Water Park & Swimming Pool Construction in India | Bhoomi Nirman",
+    template: "%s | Bhoomi Nirman",
   },
   description:
-    "Bhoomi Nirman Builder & Developers Pvt. Ltd. engineers and builds commercial waterparks, wave pools, water slides, lazy rivers, filtration systems, and resort aquatic facilities across India.",
+    "Water park, wave pool, water slide & swimming pool construction company in India. Vasai (Mumbai) head office, Rajasthan & UP branches. Call +91 97022 22110.",
+  applicationName: site.name,
   keywords: [
-    "waterpark construction company India",
-    "waterpark design and engineering",
+    "Bhoomi Nirman",
+    "Bhoomi Nirman Builder and Developers",
+    "water park construction company in India",
+    "water park builder",
+    "water park construction Maharashtra",
+    "water park construction Mumbai",
+    "water park construction Rajasthan",
+    "water park construction Uttar Pradesh",
     "wave pool construction",
-    "water slide installation",
+    "water slide manufacturer and installation",
     "lazy river construction",
-    "swimming pool construction India",
-    "turnkey waterpark builder",
-    "resort aquatic facilities",
+    "swimming pool construction company",
+    "swimming pool contractor Vasai",
+    "swimming pool contractor Palghar",
+    "swimming pool filtration plant",
+    "resort and hotel construction",
+    "kids playground equipment",
+    "rope adventure course",
+    "turnkey water park developer",
   ],
+  authors: [{ name: site.legalName }],
+  creator: site.legalName,
+  publisher: site.legalName,
+  category: "construction",
+  alternates: { canonical: "/" },
+  formatDetection: { telephone: true, email: true, address: true },
   openGraph: {
     type: "website",
+    url: "/",
     siteName: site.legalName,
-    title: "Bhoomi Nirman – Waterpark Design, Engineering & Turnkey Construction",
+    title: "Bhoomi Nirman – Water Park & Swimming Pool Construction in India",
     description:
-      "From concept and master planning to advanced hydraulic engineering and turnkey construction, we deliver ambitious aquatic entertainment developments across India.",
+      "Water parks, wave pools, water slides, swimming pools, resorts and kids play zones – planned, engineered and built across India.",
     locale: "en_IN",
   },
+  twitter: {
+    card: "summary_large_image",
+    title: "Bhoomi Nirman – Water Park & Swimming Pool Construction in India",
+    description: "Water parks, wave pools, slides, swimming pools and turnkey construction across India.",
+  },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1, "max-video-preview": -1 },
+  },
+  ...(process.env.GOOGLE_SITE_VERIFICATION
+    ? { verification: { google: process.env.GOOGLE_SITE_VERIFICATION } }
+    : {}),
 };
 
 export const viewport: Viewport = {
@@ -55,18 +89,72 @@ export const viewport: Viewport = {
   initialScale: 1,
 };
 
-const orgJsonLd = {
-  "@context": "https://schema.org",
-  "@type": "GeneralContractor",
-  name: site.legalName,
-  alternateName: site.name,
-  slogan: site.tagline,
-  description: site.description,
-  telephone: "+91-" + site.phone,
-  email: site.email,
-  areaServed: { "@type": "Country", name: "India" },
-  url: "https://www.bhoominirman.com",
-};
+const orgJsonLd = [
+  {
+    "@context": "https://schema.org",
+    "@type": ["GeneralContractor", "LocalBusiness"],
+    "@id": `${site.url}/#business`,
+    name: site.legalName,
+    alternateName: [site.name, "Bhoomi Nirman Builder and Developers"],
+    slogan: site.tagline,
+    description: site.description,
+    url: site.url,
+    logo: `${site.url}/brand/logo-mark.png`,
+    image: `${site.url}/opengraph-image.jpg`,
+    telephone: "+91-" + site.phone,
+    email: site.email,
+    priceRange: "₹₹₹",
+    address: {
+      "@type": "PostalAddress",
+      streetAddress: site.headOffice.street,
+      addressLocality: site.headOffice.locality,
+      addressRegion: site.headOffice.region,
+      postalCode: site.headOffice.postalCode,
+      addressCountry: "IN",
+    },
+    hasMap: site.headOffice.mapsHref,
+    areaServed: [
+      { "@type": "Country", name: "India" },
+      ...["Maharashtra", ...site.branches].map((name) => ({ "@type": "State", name })),
+    ],
+    contactPoint: {
+      "@type": "ContactPoint",
+      telephone: "+91-" + site.phone,
+      contactType: "sales",
+      areaServed: "IN",
+      availableLanguage: ["English", "Hindi", "Marathi"],
+    },
+    knowsAbout: [
+      "Water park construction",
+      "Wave pools",
+      "Water slides",
+      "Lazy rivers",
+      "Swimming pool construction",
+      "Pool filtration systems",
+      "Resort and hotel construction",
+      "Kids playground equipment",
+      "Rope adventure courses",
+    ],
+    hasOfferCatalog: {
+      "@type": "OfferCatalog",
+      name: "Construction services",
+      itemListElement: services.map((s) => ({
+        "@type": "Offer",
+        itemOffered: { "@type": "Service", name: s.title, url: `${site.url}/services/${s.slug}` },
+      })),
+    },
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "@id": `${site.url}/#website`,
+    url: site.url,
+    name: site.name,
+    alternateName: site.legalName,
+    inLanguage: "en-IN",
+    publisher: { "@id": `${site.url}/#business` },
+  },
+];
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
@@ -85,7 +173,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         <FloatingWhatsApp />
         <RevealObserver />
         <EnquiryPopup />
-        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(orgJsonLd) }} />
+        <JsonLd data={orgJsonLd} />
       </body>
     </html>
   );

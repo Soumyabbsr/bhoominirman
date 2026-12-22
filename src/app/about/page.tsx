@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { JsonLd, breadcrumbLd } from "@/components/JsonLd";
 import Image from "next/image";
 import {
   ClipboardList,
@@ -20,9 +21,10 @@ import { site } from "@/lib/site";
 import { img, pageHeroImages } from "@/lib/images";
 
 export const metadata: Metadata = {
-  title: "About Us",
+  title: "About Us – Water Park & Pool Builders",
   description:
-    "Bhoomi Nirman Builder & Developers Pvt. Ltd. is a construction and development company delivering reliable, innovative and quality-driven construction across India.",
+    "Bhoomi Nirman Builder & Developers: water park & swimming pool construction company. Head office Vasai, Palghar; branches in Rajasthan & Uttar Pradesh.",
+  alternates: { canonical: "/about" },
 };
 
 const commitmentIcons = [ShieldCheck, ClipboardList, Lightbulb, ReceiptText, HeartHandshake, MapPin];
@@ -41,6 +43,7 @@ const missionValues = ["Professional Expertise", "Modern Technology", "Quality M
 export default function AboutPage() {
   return (
     <>
+      <JsonLd data={breadcrumbLd(site.url, [{ name: "About Us", path: "/about" }])} />
       <PageHero
         image={pageHeroImages.about}
         eyebrow="About Us"

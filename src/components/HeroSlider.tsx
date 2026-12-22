@@ -5,7 +5,6 @@ import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { ArrowRight } from "lucide-react";
 import { heroSlides, heroVideo } from "@/lib/images";
-import { site } from "@/lib/site";
 
 export function HeroSlider() {
   const videoRef = useRef<HTMLVideoElement>(null);
@@ -40,7 +39,7 @@ export function HeroSlider() {
           ref={videoRef}
           className="absolute inset-0 -z-20 size-full object-cover object-center"
           src={heroVideo}
-          poster={heroSlides[0].image.src}
+          poster="/videos/hero-poster.jpg"
           autoPlay
           muted
           loop
@@ -75,7 +74,7 @@ export function HeroSlider() {
         <div className="max-w-xl [text-shadow:0_2px_12px_rgb(6_30_43/0.55)]">
           <p className="inline-flex items-center gap-2 text-[10px] font-bold uppercase tracking-[0.2em] text-aqua-300 sm:text-[11px]">
             <span aria-hidden className="h-px w-5 bg-aqua-400" />
-            {site.name} · {site.serviceArea}
+            Water Park &amp; Swimming Pool Construction · India
           </p>
 
           <h1 className="mt-2.5 font-display text-[1.45rem] font-extrabold leading-[1.14] tracking-[-0.02em] text-white sm:text-[2rem] lg:text-[2.35rem]">

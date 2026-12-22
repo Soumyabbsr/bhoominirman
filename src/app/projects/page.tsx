@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import { JsonLd, breadcrumbLd } from "@/components/JsonLd";
+import { site } from "@/lib/site";
 import { Container, SectionHeading } from "@/components/ui";
 import { ProjectGallery } from "@/components/ProjectGallery";
 import { CTABand, PageHero } from "@/components/Sections";
@@ -6,8 +8,10 @@ import { projectCategories } from "@/lib/content";
 import { pageHeroImages, projectImages } from "@/lib/images";
 
 export const metadata: Metadata = {
-  title: "Our Projects",
-  description: "Water parks, swimming pools, resorts, hotels, residential and commercial projects by Bhoomi Nirman across India.",
+  title: "Projects – Water Parks, Pools & Play Zones",
+  description:
+    "See water park, wave pool, swimming pool, kids playground, resort, residential and commercial projects by Bhoomi Nirman across India.",
+  alternates: { canonical: "/projects" },
 };
 
 /* Photos and captions live in lib/images.ts (projectImages). Swap stand-ins for real project photos. */
@@ -18,6 +22,7 @@ const slots = projectCategories.flatMap((c) =>
 export default function ProjectsPage() {
   return (
     <>
+      <JsonLd data={breadcrumbLd(site.url, [{ name: "Projects", path: "/projects" }])} />
       <PageHero
         image={pageHeroImages.projects}
         eyebrow="Our Projects"

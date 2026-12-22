@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import { JsonLd, breadcrumbLd } from "@/components/JsonLd";
+import { site } from "@/lib/site";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, ArrowUpRight, Check } from "lucide-react";
@@ -9,9 +11,10 @@ import { services, otherServices } from "@/lib/services";
 import { pageHeroImages, otherServiceImages, serviceImages } from "@/lib/images";
 
 export const metadata: Metadata = {
-  title: "Our Services",
+  title: "Water Park, Pool & Construction Services",
   description:
-    "Water park, swimming pool, resort & hotel, residential, commercial, kids playground, rope adventure, interior and industrial construction services across India.",
+    "Water parks, wave pools, slides, swimming pools, resorts, homes, commercial buildings, kids playgrounds and rope courses, built across India.",
+  alternates: { canonical: "/services" },
 };
 
 const WORDS = ["Zero", "One", "Two", "Three", "Four", "Five", "Six", "Seven", "Eight", "Nine", "Ten"];
@@ -24,6 +27,7 @@ export default function ServicesPage() {
 
   return (
     <>
+      <JsonLd data={breadcrumbLd(site.url, [{ name: "Services", path: "/services" }])} />
       <PageHero
         image={pageHeroImages.services}
         eyebrow="Our Services"
